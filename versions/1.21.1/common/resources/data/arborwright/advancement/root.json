@@ -1,0 +1,27 @@
+{
+	"display": {
+		"icon": {
+			"id": "minecraft:oak_sapling"
+		},
+		"title": {
+			"translate": "advancements.arborwright.root.title"
+		},
+		"description": {
+			"translate": "advancements.arborwright.root.description"
+		},
+		"background": "minecraft:textures/block/moss_block.png",
+		"announce_to_chat": false
+	},
+	"criteria": {
+		"has_item": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "arborwright:verdant_bone_meal"
+					}
+				]
+			}
+		}
+	}
+}

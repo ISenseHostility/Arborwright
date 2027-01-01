@@ -1,0 +1,10 @@
+{
+	"variants": {
+		"tip=false": {
+			"model": "arborwright:block/willow_strands"
+		},
+		"tip=true": {
+			"model": "arborwright:block/willow_strands_tip"
+		}
+	}
+}

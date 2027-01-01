@@ -1,0 +1,13 @@
+// Fabric for 26.1 and up.
+plugins {
+	id 'java'
+	id 'net.fabricmc.fabric-loom'
+}
+
+apply from: rootProject.file('gradle/mod.gradle')
+
+dependencies {
+	minecraft "com.mojang:minecraft:${target.minecraft}"
+	implementation "net.fabricmc:fabric-loader:${target.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${target.fabric_api}"
+}

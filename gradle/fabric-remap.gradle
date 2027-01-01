@@ -1,0 +1,14 @@
+// Fabric for 1.20.1 and 1.21.1.
+plugins {
+	id 'java'
+	id 'net.fabricmc.fabric-loom-remap'
+}
+
+apply from: rootProject.file('gradle/mod.gradle')
+
+dependencies {
+	minecraft "com.mojang:minecraft:${target.minecraft}"
+	mappings loom.officialMojangMappings()
+	modImplementation "net.fabricmc:fabric-loader:${target.loader_version}"
+	modImplementation "net.fabricmc.fabric-api:fabric-api:${target.fabric_api}"
+}

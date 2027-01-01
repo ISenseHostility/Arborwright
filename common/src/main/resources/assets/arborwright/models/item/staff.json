@@ -1,0 +1,42 @@
+{
+	"parent": "minecraft:item/handheld",
+	"textures": {
+		"layer0": "arborwright:item/staff"
+	},
+	"display": {
+		"firstperson_righthand": {
+			"rotation": [
+				0,
+				-70,
+				50
+			],
+			"translation": [
+				1.5,
+				1.2,
+				-1.5
+			],
+			"scale": [
+				0.62,
+				0.62,
+				0.62
+			]
+		},
+		"firstperson_lefthand": {
+			"rotation": [
+				0,
+				110,
+				-50
+			],
+			"translation": [
+				1.5,
+				1.2,
+				-1.5
+			],
+			"scale": [
+				0.62,
+				0.62,
+				0.62
+			]
+		}
+	}
+}

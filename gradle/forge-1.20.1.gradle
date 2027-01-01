@@ -1,0 +1,42 @@
+// Forge for 1.20.1. The jar also runs on NeoForge 1.20.1.
+plugins {
+	id 'java'
+	id 'net.neoforged.moddev.legacyforge'
+}
+
+apply from: rootProject.file('gradle/mod.gradle')
+
+legacyForge {
+	version = target.loader_version
+	runs {
+		client {
+			client()
+		}
+		server {
+			server()
+		}
+	}
+	mods {
+		"${mod_id}" {
+			sourceSet sourceSets.main
+		}
+	}
+}
+
+// This version still runs with other names for Minecraft's methods. The refmap has them.
+mixin {
+	add sourceSets.main, "${mod_id}.refmap.json"
+	config "${mod_id}.mixins.json"
+}
+
+dependencies {
+	annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+}
+
+jar {
+	manifest.attributes 'MixinConfigs': "${mod_id}.mixins.json"
+	// Only the finished jar has a refmap. In development the names are already right.
+	filesMatching("${mod_id}.mixins.json") {
+		filter { it.replace('"required": true,', "\"required\": true,\n\t\"refmap\": \"${mod_id}.refmap.json\",") }
+	}
+}

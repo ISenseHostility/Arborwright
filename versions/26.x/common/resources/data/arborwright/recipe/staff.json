@@ -1,0 +1,18 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "equipment",
+	"pattern": [
+		" VE",
+		" NV",
+		"B  "
+	],
+	"key": {
+		"V": "arborwright:verdant_bone_meal",
+		"E": "minecraft:ender_eye",
+		"N": "minecraft:netherite_ingot",
+		"B": "minecraft:blaze_rod"
+	},
+	"result": {
+		"id": "arborwright:staff"
+	}
+}

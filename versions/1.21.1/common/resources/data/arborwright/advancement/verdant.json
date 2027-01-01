@@ -1,0 +1,19 @@
+{
+	"parent": "arborwright:root",
+	"display": {
+		"icon": {
+			"id": "arborwright:verdant_bone_meal"
+		},
+		"title": {
+			"translate": "advancements.arborwright.verdant.title"
+		},
+		"description": {
+			"translate": "advancements.arborwright.verdant.description"
+		}
+	},
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:impossible"
+		}
+	}
+}

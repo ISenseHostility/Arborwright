@@ -1,0 +1,25 @@
+{
+	"values": {
+		"arborwright:willow_leaves": {
+			"chance": 0.3
+		},
+		"arborwright:red_maple_leaves": {
+			"chance": 0.3
+		},
+		"arborwright:orange_maple_leaves": {
+			"chance": 0.3
+		},
+		"arborwright:golden_maple_leaves": {
+			"chance": 0.3
+		},
+		"arborwright:willow_sapling": {
+			"chance": 0.3
+		},
+		"arborwright:maple_sapling": {
+			"chance": 0.3
+		},
+		"arborwright:willow_strands": {
+			"chance": 0.3
+		}
+	}
+}

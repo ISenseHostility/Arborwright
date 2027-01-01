@@ -1,0 +1,52 @@
+import groovy.json.JsonSlurper
+
+pluginManagement {
+	repositories {
+		maven {
+			name = 'Fabric'
+			url = 'https://maven.fabricmc.net/'
+		}
+		maven {
+			name = 'NeoForged'
+			url = 'https://maven.neoforged.net/releases'
+		}
+		maven {
+			name = 'Forge'
+			url = 'https://maven.minecraftforge.net/'
+		}
+		gradlePluginPortal()
+	}
+	plugins {
+		id 'net.fabricmc.fabric-loom' version "${loom_version}"
+		id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
+		id 'net.neoforged.moddev' version "${moddev_version}"
+		id 'net.neoforged.moddev.legacyforge' version "${moddev_version}"
+		id 'net.minecraftforge.gradle' version "${forgegradle_version}"
+	}
+}
+
+plugins {
+	// Fetches JDK 17, 21 and 25 if they aren't installed.
+	id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+
+rootProject.name = 'arborwright'
+
+// One project per jar, for example :fabric-26.3. They share a build script per toolchain, in gradle/.
+new JsonSlurper().parse(file('targets.json')).each { target ->
+	def script = target.loader
+	if (target.loader == 'fabric' && target.line != '26.x') {
+		// Before 26.1, Minecraft came with scrambled names, and mods have to be translated to them.
+		script = 'fabric-remap'
+	} else if (target.loader == 'forge' && target.line == '1.20.1') {
+		script = 'forge-1.20.1'
+	}
+
+	def name = "${target.loader}-${target.minecraft}"
+	include name
+	def project = project(":$name")
+	// Only for build output and for the worlds of the run tasks. Gradle wants it to exist, and git doesn't keep it.
+	project.projectDir = file("targets/$name")
+	project.projectDir.mkdirs()
+	project.buildFileName = "../../gradle/${script}.gradle"
+}

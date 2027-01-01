@@ -1,0 +1,18 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		{
+			"item": "minecraft:birch_sapling"
+		},
+		{
+			"item": "minecraft:red_dye"
+		},
+		{
+			"item": "minecraft:orange_dye"
+		}
+	],
+	"result": {
+		"id": "arborwright:maple_sapling"
+	}
+}

@@ -1,0 +1,24 @@
+// NeoForge for 1.21.1 and up. Forge 1.20.1 makes the jar for NeoForge 1.20.1.
+plugins {
+	id 'java'
+	id 'net.neoforged.moddev'
+}
+
+apply from: rootProject.file('gradle/mod.gradle')
+
+neoForge {
+	version = target.loader_version
+	runs {
+		client {
+			client()
+		}
+		server {
+			server()
+		}
+	}
+	mods {
+		"${mod_id}" {
+			sourceSet sourceSets.main
+		}
+	}
+}

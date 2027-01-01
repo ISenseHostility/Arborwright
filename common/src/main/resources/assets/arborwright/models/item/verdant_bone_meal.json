@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:item/generated",
+	"textures": {
+		"layer0": "arborwright:item/verdant_bone_meal"
+	}
+}
